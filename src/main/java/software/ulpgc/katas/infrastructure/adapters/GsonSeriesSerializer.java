@@ -9,4 +9,5 @@ public class GsonSeriesSerializer implements SeriesSerializer {
     public String serialize(Series series) {
         return new GsonBuilder().create().toJson(series.values());
     }
+
 }
