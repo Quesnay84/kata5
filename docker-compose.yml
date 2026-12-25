@@ -9,10 +9,10 @@ services:
       interval: 2s
       retries: 15
 
-  primes-v1-a:
+  primes-v1-alpha:
     build: .
     environment:
-      NODE_ID: primes-v1-a
+      NODE_ID: primes-v1-alpha
       SERVICE_NAME: primes-v1
       PORT: "7000"
       CONSUL_URL: http://consul:8500
@@ -20,10 +20,10 @@ services:
       consul:
         condition: service_healthy
 
-  primes-v1-b:
+  primes-v1-beta:
     build: .
     environment:
-      NODE_ID: primes-v1-b
+      NODE_ID: primes-v1-beta
       SERVICE_NAME: primes-v1
       PORT: "7000"
       CONSUL_URL: http://consul:8500
@@ -31,10 +31,10 @@ services:
       consul:
         condition: service_healthy
 
-  primes-v1-c:
+  primes-v1-gamma:
     build: .
     environment:
-      NODE_ID: primes-v1-c
+      NODE_ID: primes-v1-gamma
       SERVICE_NAME: primes-v1
       PORT: "7000"
       CONSUL_URL: http://consul:8500
@@ -45,7 +45,7 @@ services:
   primes-v2-a:
     build: .
     environment:
-      NODE_ID: primes-v2-a
+      NODE_ID: primes-v2-alpha
       SERVICE_NAME: primes-v2
       PORT: "7000"
       CONSUL_URL: http://consul:8500
@@ -56,7 +56,7 @@ services:
   primes-v2-b:
     build: .
     environment:
-      NODE_ID: primes-v2-b
+      NODE_ID: primes-v2-beta
       SERVICE_NAME: primes-v2
       PORT: "7000"
       CONSUL_URL: http://consul:8500
@@ -69,7 +69,7 @@ services:
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     ports:
-      - "8080:80"
+      - "9091:80"
     depends_on:
       consul:
         condition: service_healthy
