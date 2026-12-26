@@ -1,4 +1,5 @@
-param([string]$BaseUrl = "http://localhost:9060", [int]$Requests = 6, [int]$DelayMs = 500)
+
+param([string]$BaseUrl = "http://localhost:9060", [int]$Requests = 12, [int]$DelayMs = 550)
 
 foreach ($version in "v1", "v2") {
     Write-Output "== /api/$version/primes?n=5"
